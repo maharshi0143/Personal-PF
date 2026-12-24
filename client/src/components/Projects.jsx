@@ -28,7 +28,7 @@ export default function Projects({ items = [] }) {
             </div>
           </div>
         ) : (
-          <div className="projects-grid">
+          <div className="projects-grid" style={{ "--project-cols": Math.min(visible.length, 3) }}>
             {visible.map((p, i) => {
               const desc = p.description || p.tagline || "";
               const tags = Array.isArray(p.tech_tags) ? p.tech_tags : Array.isArray(p.tech_stack) ? p.tech_stack : [];

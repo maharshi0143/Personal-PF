@@ -80,7 +80,7 @@ export default function Home() {
   return (
     <>
       {showLoader && <Loader onDone={handleLoaderDone} />}
-      <Nav profile={p} />
+      <Nav />
       <main>
         <Hero profile={p} />
         <About profile={p} />

@@ -1,6 +1,5 @@
 ﻿import { useCallback, useEffect, useState } from "react";
 import GooeyNav from "./ui/GooeyNav.jsx";
-import MatrixButton from "./ui/MatrixButton.jsx";
 
 const links = [
   { href: "#about", label: "About" },
@@ -12,7 +11,7 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-export default function Nav({ profile }) {
+export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -103,20 +102,6 @@ export default function Nav({ profile }) {
             gooeyness={0.55}
             wobble={0.45}
           />
-          <MatrixButton
-            as="a"
-            variant="outline"
-            className="nav-cta matrix-btn-sm"
-            href={profile?.resume_url || "#contact"}
-            onClick={(e) => {
-              if (!profile?.resume_url) { e.preventDefault(); go("#contact"); }
-              else setOpen(false);
-            }}
-            target={profile?.resume_url ? "_blank" : undefined}
-            rel={profile?.resume_url ? "noreferrer" : undefined}
-          >
-            Download CV
-          </MatrixButton>
         </div>
       </div>
     </header>

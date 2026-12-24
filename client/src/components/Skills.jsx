@@ -64,6 +64,7 @@ function Row({ items, reverse = false, label }) {
   const groupRef = useRef(null);
   const [duration, setDuration] = useState(24);
   const [shift, setShift] = useState(0);
+  const [short, setShort] = useState(false);
 
   useEffect(() => {
     const measure = () => {
@@ -75,10 +76,18 @@ function Row({ items, reverse = false, label }) {
       if (!groupWidth) return;
 
       const gap = 16; // must match --marquee-gap
-      const distance = groupWidth + gap;
-      setShift(distance);
-      // ~42px/sec for smooth, readable motion
-      setDuration(Math.max(12, Math.round(distance / 42)));
+      const fits = groupWidth <= wrap.clientWidth;
+      setShort(fits);
+      if (fits) {
+        const drift = Math.min(48, Math.max(16, wrap.clientWidth - groupWidth));
+        setShift(drift);
+        setDuration(Math.max(8, Math.round(drift / 14)));
+      } else {
+        const distance = groupWidth + gap;
+        setShift(distance);
+        // ~42px/sec for smooth, readable motion
+        setDuration(Math.max(12, Math.round(distance / 42)));
+      }
     };
 
     const raf = requestAnimationFrame(measure);
@@ -96,13 +105,13 @@ function Row({ items, reverse = false, label }) {
   return (
     <div className="marquee" aria-label={`${label} skills`} ref={wrapRef}>
       <div
-        className={`marquee-track ${reverse ? "reverse" : ""} is-animated`}
+        className={`marquee-track ${reverse ? "reverse" : ""} ${short ? "is-pingpong" : "is-animated"}`}
         style={{
           "--marquee-duration": `${duration}s`,
           "--marquee-shift": `-${shift}px`,
         }}
       >
-        {[0, 1].map((copy) => (
+        {(short ? [0] : [0, 1]).map((copy) => (
           <div
             className="marquee-group"
             key={copy}

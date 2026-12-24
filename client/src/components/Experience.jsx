@@ -34,7 +34,6 @@ export default function Experience({ items = [] }) {
                     <h3 className="role">{item.role}</h3>
                     <div className="company">{item.company}</div>
                   </div>
-                  {item.is_current ? <span className="badge">Present</span> : null}
                 </div>
 
                 {Array.isArray(item.highlights) && item.highlights.length > 0 && (
