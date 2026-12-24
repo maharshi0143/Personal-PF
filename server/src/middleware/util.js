@@ -1,5 +1,7 @@
 ﻿export function errorHandler(err, req, res, next) {
   console.error(err);
-  const status = err.status || 500;
-  res.status(status).json({ error: err.message || "Internal server error" });
+  if (res.headersSent) return next(err);
+  const status = Number(err.status) || 500;
+  const message = status >= 500 ? "Internal server error" : err.message || "Request failed";
+  res.status(status).json({ error: message });
 }

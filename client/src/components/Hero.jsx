@@ -10,7 +10,7 @@ export default function Hero({ profile }) {
     <section className="hero" id="top">
       <div className="hero-bg" aria-hidden="true">
         <GlyphMatrix
-          glyphs="01·+*/<>[]{}AI"
+          glyphs={"01\u00B7+*/<>[]{}AI"}
           cellSize={16}
           mutationRate={0.018}
           interval={140}
@@ -21,7 +21,7 @@ export default function Hero({ profile }) {
       </div>
       <div className="hero-spin-corner reveal" style={{ "--delay": "260ms" }}>
         <SpinningText
-          text="AI ENGINEER • SOFTWARE DEVELOPER • SYSTEMS ENGINEER • "
+          text={"AI ENGINEER \u2022 SOFTWARE DEVELOPER \u2022 SYSTEMS ENGINEER \u2022 "}
           radius={62}
           duration={16}
         />

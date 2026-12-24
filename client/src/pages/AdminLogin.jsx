@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, setToken } from "../api/client.js";
 import MatrixButton from "../components/ui/MatrixButton.jsx";
@@ -9,6 +9,23 @@ export default function AdminLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    document.title = "Admin Login | Maharshi Denuvakonda";
+    let meta = document.querySelector('meta[name="robots"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "robots");
+      document.head.appendChild(meta);
+    }
+    const previous = meta.getAttribute("content");
+    meta.setAttribute("content", "noindex,nofollow");
+    return () => {
+      document.title = "Maharshi Denuvakonda | AI Engineer & Research Collaborator";
+      if (previous) meta.setAttribute("content", previous);
+      else meta.remove();
+    };
+  }, []);
 
   const onSubmit = async (e) => {
     e.preventDefault();
