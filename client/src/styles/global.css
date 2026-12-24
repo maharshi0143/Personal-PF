@@ -26,6 +26,12 @@ html {
   scroll-behavior: auto;
   background: var(--bg);
 }
+
+@media (min-width: 641px) {
+  html {
+    zoom: 0.9;
+  }
+}
 body {
   margin: 0;
   font-family: "DM Sans", sans-serif;
