@@ -44,10 +44,13 @@ export const RippleButton = React.forwardRef(function RippleButton(
   const handleClick = (event) => {
     const el = event.currentTarget;
     const rect = el.getBoundingClientRect();
-    const size = Math.hypot(rect.width, rect.height) * 1.05;
+    const scale = el.offsetWidth / (rect.width || el.offsetWidth) || 1;
+    const width = rect.width * scale;
+    const height = rect.height * scale;
+    const size = Math.hypot(width, height) * 1.05;
     const center = event.detail === 0;
-    const x = (center ? rect.width / 2 : event.clientX - rect.left) - el.clientLeft - size / 2;
-    const y = (center ? rect.height / 2 : event.clientY - rect.top) - el.clientTop - size / 2;
+    const x = (center ? width / 2 : (event.clientX - rect.left) * scale) - el.clientLeft - size / 2;
+    const y = (center ? height / 2 : (event.clientY - rect.top) * scale) - el.clientTop - size / 2;
     nextKeyRef.current += 1;
     setButtonRipples((prev) => [...prev, { x, y, size, key: nextKeyRef.current }]);
     onClick?.(event);

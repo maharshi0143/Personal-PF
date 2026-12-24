@@ -42,8 +42,10 @@ export default function GlyphMatrix({
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
-      width = Math.max(1, Math.floor(rect.width));
-      height = Math.max(1, Math.floor(rect.height));
+      const scale = wrap.offsetWidth / (rect.width || wrap.offsetWidth) || 1;
+      const vScale = wrap.offsetHeight / (rect.height || wrap.offsetHeight) || 1;
+      width = Math.max(1, Math.floor(rect.width * scale));
+      height = Math.max(1, Math.floor(rect.height * vScale));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
