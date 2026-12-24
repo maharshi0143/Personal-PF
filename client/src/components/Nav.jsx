@@ -30,12 +30,15 @@ export default function Nav({ profile }) {
     const ids = links.map((l) => l.href.slice(1));
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      const line = window.scrollY + 160;
+      const threshold = Math.min(180, window.innerHeight * 0.25);
       let index = 0;
       ids.forEach((id, i) => {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= line) index = i;
+        if (el && el.getBoundingClientRect().top <= threshold) index = i;
       });
+      if (document.documentElement.getBoundingClientRect().bottom <= window.innerHeight + 2) {
+        index = ids.length - 1;
+      }
       setActive(index);
     };
     onScroll();
